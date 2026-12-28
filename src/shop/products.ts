@@ -1,6 +1,7 @@
 import { asc, eq } from 'drizzle-orm';
 import { getDatabase } from '@/database/client';
 import { shopProducts } from '@/database/schema';
+import { appOrigin } from '@/lib/environment';
 
 export const shopSlugs = ['headphones', 'coffee-machine', 'console', 'lamp'] as const;
 
@@ -18,4 +19,10 @@ export async function listShopProducts() {
 export async function getShopProduct(slug: ShopSlug) {
   const [product] = await getDatabase().select().from(shopProducts).where(eq(shopProducts.slug, slug));
   return product;
+}
+
+export function shopSlugOf(address: string): ShopSlug | null {
+  const { origin, pathname } = new URL(address);
+  const slug = pathname.match(/^\/[a-z]+\/shop\/([a-z-]+)$/)?.[1];
+  return origin === appOrigin() && slug && isShopSlug(slug) ? slug : null;
 }

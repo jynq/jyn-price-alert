@@ -120,9 +120,9 @@ describe('alert rules', () => {
   });
 
   it('offers only configured channels', () => {
-    expect(availableChannels()).toEqual(['discord']);
+    expect(availableChannels()).toEqual(['discord', 'panel']);
     vi.stubEnv('DISCORD_WEBHOOK_URL', 'https://example.com/webhook');
-    expect(availableChannels()).toEqual([]);
+    expect(availableChannels()).toEqual(['panel']);
   });
 });
 
@@ -140,9 +140,9 @@ describe.skipIf(!process.env.DATABASE_URL)('alerts', () => {
     await checkWith(productId, { priceMinor: 23000 });
     expect(await deliverNotifications()).toEqual({ sent: 1 });
     expect(discordMessages).toHaveLength(1);
-    expect(discordMessages[0]?.embeds[0]?.title).toBe('Cena poniżej progu: Lamp');
+    expect(discordMessages[0]?.embeds[0]?.title).toBe('Cena poniżej progu: Lampa Oslo');
     expect(discordMessages[0]?.embeds[0]?.description.replaceAll('\u00a0', ' ')).toBe(
-      `Cena: 240,00 zł\nWcześniej: 300,00 zł\nSklep: localhost\n${shopAddress}`,
+      `Cena: 240,00 zł\nWcześniej: 300,00 zł\nSklep: Sklep testowy\n${shopAddress}`,
     );
 
     await checkWith(productId, { priceMinor: 26000 });
@@ -159,7 +159,7 @@ describe.skipIf(!process.env.DATABASE_URL)('alerts', () => {
     await checkWith(productId, { inStock: false });
     await checkWith(productId, { inStock: true });
     expect(await deliverNotifications()).toEqual({ sent: 1 });
-    expect(discordMessages[0]?.embeds[0]?.title).toBe('Back in stock: Lamp');
+    expect(discordMessages[0]?.embeds[0]?.title).toBe('Back in stock: Oslo lamp');
   });
 
   it('does not alert about an unconfirmed price', async () => {
@@ -204,7 +204,7 @@ describe.skipIf(!process.env.DATABASE_URL)('alerts', () => {
     await checkWith(productId, { priceMinor: 24000 });
     const email = await receiveEmail(async () => expect(await deliverNotifications()).toEqual({ sent: 1 }));
     expect(email).toContain('RCPT TO:<reader@example.com>');
-    expect(email).toContain('Subject: Price below your target: Lamp');
+    expect(email).toContain('Subject: Price below your target: Oslo lamp');
     expect(email).toContain(shopAddress);
   });
 

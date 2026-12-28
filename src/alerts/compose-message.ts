@@ -1,5 +1,6 @@
 import { createFormatter, createTranslator, type Locale } from 'next-intl';
 import type { alertNotifications } from '@/database/schema';
+import { shopSlugOf } from '@/shop/products';
 import type { AlertMessage } from './channels';
 
 type Notification = Pick<
@@ -21,7 +22,10 @@ export async function composeMessage(
           price: format.number(amountMinor / 100, { style: 'currency', currency, useGrouping: 'always' }),
         });
 
-  const lines = [translate('notification.shop', { shop: new URL(product.url).hostname.replace(/^www\./, '') })];
+  const slug = shopSlugOf(product.url);
+  const shop = slug ? translate('shop.name') : new URL(product.url).hostname.replace(/^www\./, '');
+  const name = slug ? translate(`shop.products.${slug}`) : (product.name ?? product.url);
+  const lines = [translate('notification.shop', { shop })];
   if (previousPriceMinor !== null && previousPriceMinor !== priceMinor) {
     lines.unshift(translate('notification.previousPrice', { price: showPrice(previousPriceMinor, 'exact') }));
   }
@@ -29,7 +33,7 @@ export async function composeMessage(
     lines.unshift(translate('notification.price', { price: showPrice(priceMinor, priceType ?? 'exact') }));
   }
   return {
-    title: translate(`notification.title.${ruleType}`, { name: product.name ?? product.url }),
+    title: translate(`notification.title.${ruleType}`, { name }),
     lines,
     url: product.url,
   };

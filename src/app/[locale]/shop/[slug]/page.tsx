@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { LanguageSwitcher } from '@/components/language-switcher';
 import { Link } from '@/i18n/navigation';
 import { changeShopProduct } from '@/shop/actions';
+import { findWatchedProduct } from '@/shop/check-watched-product';
 import { productJsonLd, shopCurrency } from '@/shop/product-json-ld';
 import { getShopProduct, isShopSlug } from '@/shop/products';
 
@@ -21,10 +22,11 @@ export default async function ShopProductPage({ params }: PageProps<'/[locale]/s
   const { locale, slug } = await params;
   setRequestLocale(locale as Locale);
   if (!isShopSlug(slug)) notFound();
-  const [translate, format, product] = await Promise.all([
+  const [translate, format, product, watchedId] = await Promise.all([
     getTranslations('shop'),
     getFormatter(),
     getShopProduct(slug),
+    findWatchedProduct(slug),
   ]);
   if (!product) notFound();
   const name = translate(`products.${slug}`);
@@ -49,6 +51,7 @@ export default async function ShopProductPage({ params }: PageProps<'/[locale]/s
       <form action={changeShopProduct.bind(null, slug)}>
         <button type="submit">{translate('change')}</button>
       </form>
+      {watchedId && <Link href={`/products/${watchedId}`}>{translate('openPanel')}</Link>}
     </main>
   );
 }
