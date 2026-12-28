@@ -52,6 +52,7 @@ export async function runWorker(budgetMilliseconds = defaultBudgetMilliseconds) 
   const deadline = Date.now() + budgetMilliseconds;
   const boss = new PgBoss({
     connectionString: process.env.DATABASE_URL,
+    schema: 'price_alert_queue',
     max: 2,
     supervise: false,
     schedule: false,
