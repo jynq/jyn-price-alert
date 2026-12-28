@@ -61,7 +61,8 @@
       "days": "{count} days",
       "label": "Price chart: {name}. Left and right arrows step through the days.",
       "empty": "The chart appears after the first price reading.",
-      "soldOut": "out"
+      "soldOut": "out",
+      "target": "Your target {price}"
     },
     "checks": {
       "title": "Checks",
@@ -94,7 +95,12 @@
       "dropped": "Price dropped: {before} → {after}",
       "rose": "Price went up: {before} → {after}",
       "sold_out": "In stock → Out of stock",
-      "restocked": "Out of stock → In stock"
+      "restocked": "Out of stock → In stock",
+      "alert": {
+        "pending": "Alert waiting to be sent: {channel}",
+        "sent": "Alert sent: {channel}",
+        "failed": "The alert could not be sent: {channel}"
+      }
     },
     "failure": {
       "title": "The price could not be read",
@@ -108,7 +114,50 @@
       "network_error": "Could not connect to the shop. Try again.",
       "structure_changed": "This page has no product data that we can read.",
       "busy": "This shop is busy with other checks. Try again in a moment."
+    },
+    "alert": {
+      "title": "Alert",
+      "add": "Set an alert",
+      "edit": "Edit",
+      "none": "This product has no alert yet.",
+      "condition": "Condition",
+      "channel": "Notification",
+      "below": "Price below {price}",
+      "drop": "Drop of at least {percent}% from {price}",
+      "restock": "Back in stock",
+      "met": "The condition is already met. We will tell you when it stops and is met again.",
+      "formTitle": "Alert",
+      "when": "When to tell you",
+      "types": {
+        "below": "Price below an amount",
+        "drop": "Percentage drop",
+        "restock": "Back in stock"
+      },
+      "amount": "Amount ({currency})",
+      "percent": "Percent",
+      "where": "Where to send it",
+      "save": "Save",
+      "remove": "Remove alert",
+      "cancel": "Cancel",
+      "invalid": "The alert could not be saved. Check the value.",
+      "failed": "The alert could not be saved. Try again.",
+      "needsPrice": "A price alert can be set after the first price reading.",
+      "noChannels": "To get alerts, add an e-mail address or a Discord webhook to the server configuration.",
+      "channels": {
+        "email": "E-mail",
+        "discord": "Discord"
+      }
     }
+  },
+  "notification": {
+    "title": {
+      "below": "Price below your target: {name}",
+      "drop": "Price drop: {name}",
+      "restock": "Back in stock: {name}"
+    },
+    "price": "Price: {price}",
+    "previousPrice": "Before: {price}",
+    "shop": "Shop: {shop}"
   },
   "notFound": {
     "title": "This page does not exist",

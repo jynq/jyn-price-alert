@@ -202,6 +202,7 @@ dialog form {
   border-color: var(--warning);
 }
 
+.field-failure.empty,
 .field .field-failure {
   color: var(--warning);
 }
@@ -475,6 +476,16 @@ dd {
   fill: var(--ground);
 }
 
+.chart .target {
+  stroke: var(--muted);
+  stroke-dasharray: 6 4;
+  stroke-width: 1.5;
+}
+
+.chart .target-label {
+  fill: var(--ink);
+}
+
 .chart .sold-out {
   fill: var(--muted);
   opacity: 0.16;
@@ -526,6 +537,16 @@ dd {
 }
 
 .check-outcome {
+  padding: 8px 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.alert-section {
+  margin-bottom: 20px;
+}
+
+.alert-note {
   padding: 8px 0;
   color: var(--muted);
   font-size: 14px;
