@@ -41,3 +41,12 @@ curl -X POST -H "Authorization: Bearer $WORKER_SECRET" http://localhost:3000/api
 ```
 
 Jobs live in PostgreSQL through pg-boss. Temporary failures are retried three times with growing delays, requests to one shop are at least 5 seconds apart, and a price change above 50% needs a second reading.
+
+## Sharing a database
+
+All tables live in the `price_alert` and `price_alert_queue` schemas, so the app can share a PostgreSQL database with other projects. Give it its own role:
+
+```sql
+create role price_alert login password '<password>';
+grant create on database postgres to price_alert;
+```
