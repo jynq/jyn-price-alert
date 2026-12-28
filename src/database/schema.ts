@@ -3,7 +3,7 @@ import {
   boolean,
   index,
   integer,
-  pgTable,
+  pgSchema,
   text,
   timestamp,
   uuid,
@@ -12,16 +12,18 @@ import type { Availability, PriceType, ReadingFailure } from '@/pricing/types';
 
 export type CheckStatus = 'ok' | 'unconfirmed' | ReadingFailure;
 
+export const priceAlert = pgSchema('price_alert');
+
 const moment = (name: string) => timestamp(name, { withTimezone: true });
 
-export const shopProducts = pgTable('shop_products', {
+export const shopProducts = priceAlert.table('shop_products', {
   slug: text('slug').primaryKey(),
   basePriceMinor: integer('base_price_minor').notNull(),
   priceMinor: integer('price_minor').notNull(),
   inStock: boolean('in_stock').notNull().default(true),
 });
 
-export const products = pgTable(
+export const products = priceAlert.table(
   'products',
   {
     id: uuid('id').primaryKey().defaultRandom(),
@@ -40,7 +42,7 @@ export const products = pgTable(
   (table) => [index('products_next_check_at_index').on(table.nextCheckAt)],
 );
 
-export const priceHistory = pgTable(
+export const priceHistory = priceAlert.table(
   'price_history',
   {
     id: bigint('id', { mode: 'number' }).primaryKey().generatedAlwaysAsIdentity(),
@@ -56,7 +58,7 @@ export const priceHistory = pgTable(
   (table) => [index('price_history_product_index').on(table.productId, table.recordedAt)],
 );
 
-export const checkRuns = pgTable(
+export const checkRuns = priceAlert.table(
   'check_runs',
   {
     id: bigint('id', { mode: 'number' }).primaryKey().generatedAlwaysAsIdentity(),
@@ -70,7 +72,7 @@ export const checkRuns = pgTable(
   (table) => [index('check_runs_product_index').on(table.productId, table.checkedAt)],
 );
 
-export const domainSlots = pgTable('domain_slots', {
+export const domainSlots = priceAlert.table('domain_slots', {
   domain: text('domain').primaryKey(),
   nextAllowedAt: moment('next_allowed_at').notNull(),
 });
