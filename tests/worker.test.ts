@@ -31,7 +31,7 @@ function makeDue(id: string) {
 }
 
 function makeRetryDue() {
-  return getDatabase().execute(sql`update pgboss.job set start_after = now() where state = 'retry'`);
+  return getDatabase().execute(sql`update price_alert_queue.job set start_after = now() where state = 'retry'`);
 }
 
 describe.skipIf(!process.env.DATABASE_URL)('worker', () => {
@@ -40,7 +40,7 @@ describe.skipIf(!process.env.DATABASE_URL)('worker', () => {
     vi.stubEnv('APP_URL', 'http://localhost:3000');
     await getDatabase().delete(products);
     await getDatabase().delete(domainSlots);
-    await getDatabase().execute(sql`drop schema if exists pgboss cascade`);
+    await getDatabase().execute(sql`drop schema if exists price_alert_queue cascade`);
   });
 
   afterEach(() => {
