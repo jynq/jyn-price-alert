@@ -2,6 +2,7 @@
 
 import { and, eq, isNull, lt, or } from 'drizzle-orm';
 import { refresh } from 'next/cache';
+import { deliverNotifications } from '@/alerts/deliver-notifications';
 import { getDatabase } from '@/database/client';
 import { products } from '@/database/schema';
 import { readProduct } from '@/pricing/read-product';
@@ -76,6 +77,7 @@ export async function checkNow(productId: string): Promise<'checked' | 'queued' 
     .returning({ id: products.id });
   if (!product) return 'recent';
   const outcome = await checkImmediately(productId);
+  await deliverNotifications();
   refresh();
   return outcome === 'postponed' ? 'queued' : 'checked';
 }

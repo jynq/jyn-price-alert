@@ -1,7 +1,8 @@
-import { and, asc, eq, gte, lt, sql } from 'drizzle-orm';
+import { and, asc, desc, eq, gte, lt, sql } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
+import { targetOf } from '@/alerts/rules';
 import { getDatabase } from '@/database/client';
-import { priceHistory, products } from '@/database/schema';
+import { alertNotifications, alertRules, priceHistory, products } from '@/database/schema';
 import type { ReadingFailure } from '@/pricing/types';
 import { dayMilliseconds, historyDays, pricesIn, summarize, type HistoryPoint } from './history';
 
@@ -89,13 +90,29 @@ export async function listDeskProducts() {
 export async function getProductDetails(productId: string) {
   if (!isProductId(productId)) return null;
   const now = Date.now();
-  const [[product], historyByProduct] = await Promise.all([
+  const [[product], historyByProduct, [rule], notifications] = await Promise.all([
     getDatabase().select().from(products).where(eq(products.id, productId)),
     readHistory(now, productId),
+    getDatabase().select().from(alertRules).where(eq(alertRules.productId, productId)),
+    getDatabase()
+      .select({
+        id: alertNotifications.id,
+        at: alertNotifications.createdAt,
+        channel: alertNotifications.channel,
+        status: alertNotifications.status,
+      })
+      .from(alertNotifications)
+      .where(
+        and(
+          eq(alertNotifications.productId, productId),
+          gte(alertNotifications.createdAt, new Date(now - historyDays * dayMilliseconds)),
+        ),
+      )
+      .orderBy(desc(alertNotifications.createdAt)),
   ]);
   if (!product) return null;
   const history = historyByProduct.get(productId) ?? [];
-  return { ...describeProduct(product, history, now), history, now };
+  return { ...describeProduct(product, history, now), history, now, rule: rule ?? null, target: rule ? targetOf(rule) : null, notifications };
 }
 
 export async function findFirstProductId(): Promise<string | null> {

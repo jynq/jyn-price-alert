@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import type { Locale } from 'next-intl';
 import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
+import { availableChannels } from '@/alerts/channels';
+import { ProductAlert } from '@/components/desk/product-alert';
 import { Price } from '@/components/desk/price';
 import { PriceChart } from '@/components/desk/price-chart';
 import { ProductChecks } from '@/components/desk/product-checks';
@@ -25,10 +27,13 @@ export default async function ProductPage({ params }: PageProps<'/[locale]/produ
   ]);
   if (!product) notFound();
 
-  const { history, now, prices, summary, currency } = product;
+  const { history, now, prices, summary, currency, rule, notifications } = product;
   const showMoney = (amountMinor: number, moneyCurrency: string) =>
     format.number(amountMinor / 100, { style: 'currency', currency: moneyCurrency, useGrouping: 'always' });
-  const changes = listChanges(history, now - historyDays * dayMilliseconds);
+  const changes = [
+    ...notifications.map(({ at, channel, status }) => ({ kind: 'alert' as const, at: at.getTime(), channel, status })),
+    ...listChanges(history, now - historyDays * dayMilliseconds),
+  ].sort((left, right) => right.at - left.at);
 
   return (
     <main className="product" key={product.id}>
@@ -83,11 +88,19 @@ export default async function ProductPage({ params }: PageProps<'/[locale]/produ
         name={product.name}
         prices={prices}
         currency={currency}
+        target={rule?.currency === currency ? product.target : null}
         soldOut={soldOutPeriods(history, now)}
         now={now}
       />
       <div className="product-bottom">
         <section>
+          <ProductAlert
+            productId={product.id}
+            rule={rule}
+            channels={availableChannels()}
+            priceMinor={product.priceMinor}
+            currency={currency}
+          />
           <ProductChecks
             productId={product.id}
             url={product.url}
@@ -110,6 +123,10 @@ export default async function ProductPage({ params }: PageProps<'/[locale]/produ
                     {format.dateTime(change.at, { day: 'numeric', month: 'short' })}
                   </time>
                   <span>
+                    {change.kind === 'alert' &&
+                      translate(`history.alert.${change.status}`, {
+                        channel: translate(`alert.channels.${change.channel}`),
+                      })}
                     {change.kind === 'started' &&
                       translate('history.started', { price: showMoney(change.priceMinor, change.currency) })}
                     {(change.kind === 'dropped' || change.kind === 'rose') &&

@@ -8,9 +8,13 @@ import {
   timestamp,
   uuid,
 } from 'drizzle-orm/pg-core';
+import type { Channel } from '@/alerts/channels';
+import type { RuleType } from '@/alerts/rules';
 import type { Availability, PriceType, ReadingFailure } from '@/pricing/types';
 
 export type CheckStatus = 'ok' | 'unconfirmed' | ReadingFailure;
+
+export type NotificationStatus = 'pending' | 'sent' | 'failed';
 
 export const priceAlert = pgSchema('price_alert');
 
@@ -76,3 +80,43 @@ export const domainSlots = priceAlert.table('domain_slots', {
   domain: text('domain').primaryKey(),
   nextAllowedAt: moment('next_allowed_at').notNull(),
 });
+
+export const alertRules = priceAlert.table('alert_rules', {
+  productId: uuid('product_id')
+    .primaryKey()
+    .references(() => products.id, { onDelete: 'cascade' }),
+  type: text('type').$type<RuleType>().notNull(),
+  thresholdMinor: integer('threshold_minor'),
+  dropPercent: integer('drop_percent'),
+  referencePriceMinor: integer('reference_price_minor'),
+  currency: text('currency'),
+  channel: text('channel').$type<Channel>().notNull(),
+  locale: text('locale').notNull(),
+  isArmed: boolean('is_armed').notNull(),
+});
+
+export const alertNotifications = priceAlert.table(
+  'alert_notifications',
+  {
+    id: bigint('id', { mode: 'number' }).primaryKey().generatedAlwaysAsIdentity(),
+    productId: uuid('product_id')
+      .notNull()
+      .references(() => products.id, { onDelete: 'cascade' }),
+    ruleType: text('rule_type').$type<RuleType>().notNull(),
+    channel: text('channel').$type<Channel>().notNull(),
+    locale: text('locale').notNull(),
+    priceMinor: integer('price_minor'),
+    currency: text('currency'),
+    priceType: text('price_type').$type<PriceType>(),
+    previousPriceMinor: integer('previous_price_minor'),
+    status: text('status').$type<NotificationStatus>().notNull().default('pending'),
+    attempts: integer('attempts').notNull().default(0),
+    createdAt: moment('created_at').notNull().defaultNow(),
+    nextAttemptAt: moment('next_attempt_at').notNull().defaultNow(),
+    sentAt: moment('sent_at'),
+  },
+  (table) => [
+    index('alert_notifications_product_index').on(table.productId, table.createdAt),
+    index('alert_notifications_due_index').on(table.status, table.nextAttemptAt),
+  ],
+);

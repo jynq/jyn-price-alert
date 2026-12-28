@@ -61,7 +61,8 @@
       "days": "{count} dni",
       "label": "Wykres ceny: {name}. Strzałki w lewo i prawo pokazują kolejne dni.",
       "empty": "Wykres pojawi się po pierwszym odczycie ceny.",
-      "soldOut": "brak"
+      "soldOut": "brak",
+      "target": "Twój próg {price}"
     },
     "checks": {
       "title": "Sprawdzanie",
@@ -94,7 +95,12 @@
       "dropped": "Cena spadła: {before} → {after}",
       "rose": "Cena wzrosła: {before} → {after}",
       "sold_out": "Dostępny → Brak w magazynie",
-      "restocked": "Brak w magazynie → Dostępny"
+      "restocked": "Brak w magazynie → Dostępny",
+      "alert": {
+        "pending": "Alert czeka na wysłanie: {channel}",
+        "sent": "Wysłano alert: {channel}",
+        "failed": "Nie udało się wysłać alertu: {channel}"
+      }
     },
     "failure": {
       "title": "Nie udało się odczytać ceny",
@@ -108,7 +114,50 @@
       "network_error": "Nie udało się połączyć ze sklepem. Spróbuj ponownie.",
       "structure_changed": "Na tej stronie nie ma danych produktu, które umiemy odczytać.",
       "busy": "Ten sklep jest teraz zajęty innymi sprawdzeniami. Spróbuj za chwilę."
+    },
+    "alert": {
+      "title": "Alert",
+      "add": "Ustaw alert",
+      "edit": "Edytuj",
+      "none": "Nie ma jeszcze alertu dla tego produktu.",
+      "condition": "Warunek",
+      "channel": "Powiadomienie",
+      "below": "Cena poniżej {price}",
+      "drop": "Spadek o co najmniej {percent}% od {price}",
+      "restock": "Powrót na stan",
+      "met": "Warunek jest już spełniony. Damy znać, gdy przestanie i spełni się ponownie.",
+      "formTitle": "Alert",
+      "when": "Kiedy dać znać",
+      "types": {
+        "below": "Cena poniżej kwoty",
+        "drop": "Spadek o procent",
+        "restock": "Powrót na stan"
+      },
+      "amount": "Kwota ({currency})",
+      "percent": "Procent",
+      "where": "Gdzie wysłać",
+      "save": "Zapisz",
+      "remove": "Usuń alert",
+      "cancel": "Anuluj",
+      "invalid": "Nie udało się zapisać alertu. Sprawdź wpisaną wartość.",
+      "failed": "Nie udało się zapisać alertu. Spróbuj ponownie.",
+      "needsPrice": "Alert cenowy można ustawić po pierwszym odczycie ceny.",
+      "noChannels": "Żeby dostawać alerty, dodaj w konfiguracji serwera adres e-mail albo webhook Discorda.",
+      "channels": {
+        "email": "E-mail",
+        "discord": "Discord"
+      }
     }
+  },
+  "notification": {
+    "title": {
+      "below": "Cena poniżej progu: {name}",
+      "drop": "Spadek ceny: {name}",
+      "restock": "Znów w sklepie: {name}"
+    },
+    "price": "Cena: {price}",
+    "previousPrice": "Wcześniej: {price}",
+    "shop": "Sklep: {shop}"
   },
   "notFound": {
     "title": "Nie ma takiej strony",

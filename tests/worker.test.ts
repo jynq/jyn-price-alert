@@ -141,6 +141,6 @@ describe.skipIf(!process.env.DATABASE_URL)('worker', () => {
     vi.stubEnv('WORKER_SECRET', 'secret');
     expect((await call()).status).toBe(401);
     expect((await call('Bearer wrong')).status).toBe(401);
-    expect(await (await call('Bearer secret')).json()).toEqual({ checks: {} });
+    expect(await (await call('Bearer secret')).json()).toEqual({ checks: {}, alerts: {} });
   });
 });
