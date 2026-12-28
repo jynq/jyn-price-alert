@@ -1,15 +1,13 @@
-import { setTimeout as sleep } from 'node:timers/promises';
 import { desc, eq } from 'drizzle-orm';
 import { getDatabase } from '@/database/client';
 import { checkRuns, priceHistory, products, type CheckStatus } from '@/database/schema';
 import { readProduct } from '@/pricing/read-product';
 import type { ReadingFailure, ReadingResult } from '@/pricing/types';
 import { assessReading } from './assess-reading';
-import { reserveDomainSlot } from './domain-slots';
+import { waitForDomainSlot } from './domain-slots';
 
 export type CheckOutcome = CheckStatus | 'postponed' | 'skipped';
 
-const domainIntervalMilliseconds = 5_000;
 const confirmationMinutes = 5;
 const retryableFailures: CheckOutcome[] = [
   'timeout',
@@ -20,11 +18,6 @@ const retryableFailures: CheckOutcome[] = [
 
 export function isRetryable(outcome: CheckOutcome): boolean {
   return retryableFailures.includes(outcome);
-}
-
-function intervalFor(url: URL): number {
-  const isTestShop = process.env.APP_URL && url.origin === new URL(process.env.APP_URL).origin;
-  return isTestShop ? 0 : domainIntervalMilliseconds;
 }
 
 async function saveResult(
@@ -94,14 +87,7 @@ export async function checkProduct(
     .where(eq(products.id, productId));
   if (!product || product.nextCheckAt.getTime() > Date.now()) return 'skipped';
 
-  const url = new URL(product.url);
-  const waitMilliseconds = await reserveDomainSlot(
-    url.hostname.replace(/^www\./, ''),
-    intervalFor(url),
-    Math.max(0, deadline - Date.now()),
-  );
-  if (waitMilliseconds === null) return 'postponed';
-  await sleep(waitMilliseconds);
+  if (!(await waitForDomainSlot(new URL(product.url), Math.max(0, deadline - Date.now())))) return 'postponed';
 
   const startedAt = performance.now();
   const result = await readProduct(product.url);
