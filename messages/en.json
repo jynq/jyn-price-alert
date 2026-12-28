@@ -11,9 +11,104 @@
   "desk": {
     "products": "Tracked products",
     "noProducts": "The list is empty.",
+    "noMatches": "Nothing matches this filter.",
     "emptyTitle": "You are not tracking any products yet",
-    "emptyText": "The price, chart and change log of the selected product will appear here.",
-    "openShop": "Open the test shop"
+    "emptyText": "Paste a product link to see its price, chart and change log here.",
+    "openShop": "Open the test shop",
+    "search": "Search products",
+    "filters": {
+      "all": "All",
+      "cheaper": "Cheaper",
+      "soldOut": "Out of stock",
+      "failed": "Needs a check"
+    },
+    "add": {
+      "open": "Add product",
+      "title": "New product",
+      "link": "Product link",
+      "hint": "Works with Media Expert, Morele, x-kom, Ceneo and the test shop.",
+      "interval": "How often to check",
+      "preview": "Check the link",
+      "reading": "Reading the shop page…",
+      "found": "This is how we see the product",
+      "noPrice": "The shop shows no price right now",
+      "save": "Start tracking",
+      "saving": "Saving…",
+      "cancel": "Cancel"
+    }
+  },
+  "panel": {
+    "price": {
+      "exact": "{price}",
+      "from": "from {price}",
+      "coupon": "{price} with a code",
+      "none": "–"
+    },
+    "status": {
+      "in_stock": "In stock",
+      "out_of_stock": "Out of stock",
+      "unknown": "Stock unknown",
+      "pending": "Waiting for the first check",
+      "failed": "Read error"
+    },
+    "figures": {
+      "lowest": "Lowest in 30 days",
+      "average": "60-day average",
+      "change": "30-day change"
+    },
+    "chart": {
+      "range": "Chart range",
+      "days": "{count} days",
+      "label": "Price chart: {name}. Left and right arrows step through the days.",
+      "empty": "The chart appears after the first price reading.",
+      "soldOut": "out"
+    },
+    "checks": {
+      "title": "Checks",
+      "shop": "Product page",
+      "interval": "How often",
+      "last": "Last",
+      "next": "Next",
+      "never": "not yet",
+      "now": "Check now",
+      "checking": "Checking…",
+      "queued": "The shop is busy right now. The product will be checked at the next opportunity.",
+      "recent": "This product was checked a moment ago. Try again in a minute."
+    },
+    "intervals": {
+      "60": "every 1 h",
+      "360": "every 6 h",
+      "1440": "once a day"
+    },
+    "remove": {
+      "open": "Remove product",
+      "title": "Remove this product?",
+      "text": "Its whole saved price history will be deleted too. This cannot be undone.",
+      "confirm": "Remove",
+      "cancel": "Keep it"
+    },
+    "history": {
+      "title": "Change log",
+      "empty": "No changes yet.",
+      "started": "First reading: {price}",
+      "dropped": "Price dropped: {before} → {after}",
+      "rose": "Price went up: {before} → {after}",
+      "sold_out": "In stock → Out of stock",
+      "restocked": "Out of stock → In stock"
+    },
+    "failure": {
+      "title": "The price could not be read",
+      "lastPrice": "The last known price is {price}.",
+      "unsupported_shop": "This shop is not supported. Check that the link starts with https and leads to a product page.",
+      "blocked": "The shop did not let the app open this page.",
+      "rate_limited": "The shop asks for fewer requests. Try again later.",
+      "not_found": "The shop no longer has this page.",
+      "shop_error": "The shop has a temporary failure. Try again later.",
+      "timeout": "The shop did not answer in time. Try again.",
+      "network_error": "Could not connect to the shop. Try again.",
+      "structure_changed": "This page has no product data that we can read.",
+      "busy": "This shop is busy with other checks. Try again in a moment."
+    }
   },
   "notFound": {
     "title": "This page does not exist",
