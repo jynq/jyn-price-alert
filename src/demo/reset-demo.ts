@@ -1,4 +1,4 @@
-import { eq, inArray, sql } from 'drizzle-orm';
+import { eq, inArray, like, sql } from 'drizzle-orm';
 import { getDatabase } from '@/database/client';
 import { alertRules, priceHistory, products, shopProducts } from '@/database/schema';
 import { appOrigin, isDemo } from '@/lib/environment';
@@ -64,5 +64,7 @@ export async function resetDemo() {
 }
 
 export async function prepareDemo() {
-  if (isDemo() && (await getDatabase().$count(products)) === 0) await resetDemo();
+  if (!isDemo()) return;
+  const currentProducts = await getDatabase().$count(products, like(products.url, `${appOrigin()}/%`));
+  if (currentProducts === 0) await resetDemo();
 }
