@@ -60,6 +60,15 @@ describe.skipIf(!process.env.DATABASE_URL)('demo', () => {
     expect(listed.every((product) => product.prices.length >= 3)).toBe(true);
   });
 
+  it('moves the products to a new domain', async () => {
+    await prepareDemo();
+    vi.stubEnv('VERCEL_PROJECT_PRODUCTION_URL', 'new.example');
+    await prepareDemo();
+    const addresses = await getDatabase().select({ url: products.url }).from(products);
+    expect(addresses).toHaveLength(demoProducts.length);
+    expect(addresses.every(({ url }) => url.startsWith('https://new.example/'))).toBe(true);
+  });
+
   it('starts with alerts that can still fire', async () => {
     await resetDemo();
     for (const { id } of demoProducts) {
