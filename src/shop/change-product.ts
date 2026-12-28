@@ -6,7 +6,7 @@ export function changeProduct(state: ShopState, random: () => number = Math.rand
   if (!state.inStock) return { ...state, inStock: true };
   if (random() < stockChangeChance) return { ...state, inStock: false };
 
-  const lowest = state.basePriceMinor * 0.6;
+  const lowest = state.basePriceMinor * 0.7;
   const highest = state.basePriceMinor * 1.2;
   const change = 0.05 + random() * 0.15;
   const goesDown = state.priceMinor * (1 + change) > highest || random() < 0.6;

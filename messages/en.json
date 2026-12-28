@@ -35,7 +35,8 @@
       "save": "Start tracking",
       "saving": "Saving…",
       "cancel": "Cancel"
-    }
+    },
+    "demo": "This is a demo with made-up products. Change a price in the test shop and see the alert in the change log. The data resets once a day."
   },
   "panel": {
     "price": {
@@ -99,7 +100,8 @@
       "alert": {
         "pending": "Alert waiting to be sent: {channel}",
         "sent": "Alert sent: {channel}",
-        "failed": "The alert could not be sent: {channel}"
+        "failed": "The alert could not be sent: {channel}",
+        "panel": "Alert: condition met"
       }
     },
     "failure": {
@@ -142,10 +144,10 @@
       "invalid": "The alert could not be saved. Check the value.",
       "failed": "The alert could not be saved. Try again.",
       "needsPrice": "A price alert can be set after the first price reading.",
-      "noChannels": "To get alerts, add an e-mail address or a Discord webhook to the server configuration.",
       "channels": {
         "email": "E-mail",
-        "discord": "Discord"
+        "discord": "Discord",
+        "panel": "Only in the panel"
       }
     }
   },
@@ -175,6 +177,7 @@
       "coffee-machine": "Morra Duo coffee machine",
       "console": "Piko 2 console",
       "lamp": "Oslo lamp"
-    }
+    },
+    "openPanel": "See the chart and alert in the panel"
   }
 }

@@ -1,6 +1,7 @@
 import { createTransport } from 'nodemailer';
+import { isDemo } from '@/lib/environment';
 
-export const channels = ['email', 'discord'] as const;
+export const channels = ['email', 'discord', 'panel'] as const;
 
 export type Channel = (typeof channels)[number];
 
@@ -28,7 +29,8 @@ export function isChannel(value: unknown): value is Channel {
 }
 
 export function availableChannels(): Channel[] {
-  const isAvailable = { email: readEmailSettings() !== null, discord: readDiscordWebhook() !== null };
+  const isAvailable = { email: readEmailSettings() !== null, discord: readDiscordWebhook() !== null, panel: true };
+  if (isDemo()) return ['panel'];
   return channels.filter((channel) => isAvailable[channel]);
 }
 
@@ -69,7 +71,7 @@ async function sendToDiscord({ title, lines, url }: AlertMessage) {
   if (!response.ok) throw new Error(`Discord answered with ${response.status}`);
 }
 
-const senders = { email: sendEmail, discord: sendToDiscord };
+const senders = { email: sendEmail, discord: sendToDiscord, panel: async () => undefined };
 
 export function sendMessage(channel: Channel, message: AlertMessage): Promise<void> {
   return senders[channel](message);

@@ -1,3 +1,5 @@
+import { appOrigin, isDemo } from '@/lib/environment';
+
 export type Shop = {
   couponMarker?: { attribute: string; value: string };
 };
@@ -10,9 +12,10 @@ const shops: Record<string, Shop> = {
 };
 
 export function findShop(url: URL): Shop | null {
-  if (process.env.APP_URL && url.origin === new URL(process.env.APP_URL).origin) {
+  if (url.origin === appOrigin()) {
     return /^\/(pl|en)\/shop\//.test(url.pathname) ? {} : null;
   }
+  if (isDemo()) return null;
   if (url.protocol !== 'https:' || url.port || url.username || url.password) return null;
   const host = url.hostname.replace(/^www\./, '');
   return Object.hasOwn(shops, host) ? (shops[host] ?? null) : null;
