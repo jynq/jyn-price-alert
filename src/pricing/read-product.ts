@@ -49,6 +49,7 @@ export async function readProduct(address: string): Promise<ReadingResult> {
       if (response.status >= 300 && response.status < 400 && location) {
         await response.body?.cancel();
         url = URL.canParse(location, url) ? new URL(location, url) : null;
+        if (url && /captcha/i.test(url.pathname)) return { status: 'blocked' };
         continue;
       }
 

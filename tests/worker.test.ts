@@ -4,6 +4,7 @@ import { POST } from '@/app/api/worker/route';
 import { getDatabase } from '@/database/client';
 import { checkRuns, domainSlots, priceHistory, products } from '@/database/schema';
 import { productJsonLd } from '@/shop/product-json-ld';
+import { runInBackground } from '@/worker/background-worker';
 import { reserveDomainSlot } from '@/worker/domain-slots';
 import { runWorker } from '@/worker/run-worker';
 
@@ -132,6 +133,16 @@ describe.skipIf(!process.env.DATABASE_URL)('worker', () => {
     expect(third).toBeGreaterThan(9_800);
     expect(await reserveDomainSlot('other.com', 5_000, 0)).toBe(0);
     expect(await reserveDomainSlot('example.com', 5_000, 1_000)).toBeNull();
+  });
+
+  it('keeps checking in the background until stopped', async () => {
+    const id = await addProduct();
+    respondWith(31900);
+    const controller = new AbortController();
+    const running = runInBackground(controller.signal);
+    await vi.waitFor(async () => expect(await getProduct(id)).toMatchObject({ priceMinor: 31900 }), 5_000);
+    controller.abort();
+    await running;
   });
 
   it('requires the secret', async () => {
