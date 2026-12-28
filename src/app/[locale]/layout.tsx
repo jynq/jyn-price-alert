@@ -1,12 +1,19 @@
 import type { Metadata } from 'next';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { Inter } from 'next/font/google';
+import { IBM_Plex_Sans, Space_Grotesk } from 'next/font/google';
+import { cookies } from 'next/headers';
 import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
+import { parseTheme, themeCookie } from '@/lib/theme';
 import '../globals.css';
 
-const inter = Inter({ subsets: ['latin', 'latin-ext'], variable: '--font-inter' });
+const textFont = IBM_Plex_Sans({
+  subsets: ['latin', 'latin-ext'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-text',
+});
+const logoFont = Space_Grotesk({ subsets: ['latin'], weight: '700', variable: '--font-logo' });
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -23,9 +30,10 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
+  const theme = parseTheme((await cookies()).get(themeCookie)?.value);
 
   return (
-    <html lang={locale} className={inter.variable}>
+    <html lang={locale} className={`${textFont.variable} ${logoFont.variable}`} data-theme={theme}>
       <body>
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import type { Locale } from 'next-intl';
 import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/server';
-import { LanguageSwitcher } from '@/components/language-switcher';
+import { HeaderTools } from '@/components/header-tools';
 import { Link } from '@/i18n/navigation';
 import { shopCurrency } from '@/shop/product-json-ld';
 import { listShopProducts } from '@/shop/products';
@@ -27,7 +27,7 @@ export default async function ShopPage({ params }: PageProps<'/[locale]/shop'>) 
     <main className="shop">
       <header>
         <h1>{translate('name')}</h1>
-        <LanguageSwitcher />
+        <HeaderTools />
       </header>
       <p>{translate('intro')}</p>
       <ul>

@@ -1,12 +1,22 @@
 :root {
+  color-scheme: light dark;
+  --ground: light-dark(#fff, #10191e);
+  --panel: light-dark(#e3ecf0, #1c2a32);
+  --hover: light-dark(#d2e0e7, #273943);
+  --ink: light-dark(#121212, #f3f6f7);
+  --muted: light-dark(#4d5b63, #a9b9c2);
+  --accent: light-dark(#c70f08, #ff6d64);
+  --line: light-dark(#2e6f8e, #6fb4d4);
+  --rule: light-dark(#6b7b84, #6f828c);
+  --warning: light-dark(#c70f08, #ff6d64);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
   color-scheme: dark;
-  --ground: #1a0f1f;
-  --panel: #25172c;
-  --ink: #fff;
-  --muted: #b9a8cb;
-  --accent: #ff8fa3;
-  --rule: #46334f;
-  --warning: #ffc46b;
 }
 
 * {
@@ -17,7 +27,7 @@ body {
   margin: 0;
   background: var(--ground);
   color: var(--ink);
-  font: 16px/1.5 var(--font-inter), system-ui, sans-serif;
+  font: 16px/1.5 var(--font-text), system-ui, sans-serif;
 }
 
 h1,
@@ -31,7 +41,7 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--line);
   outline-offset: 2px;
 }
 
@@ -58,7 +68,7 @@ select {
   width: 100%;
   padding: 8px 12px;
   border: 1px solid var(--rule);
-  border-radius: 8px;
+  border-radius: 4px;
   background: var(--ground);
 }
 
@@ -87,7 +97,7 @@ a.primary {
 .secondary {
   padding: 8px 16px;
   border: 1px solid var(--rule);
-  border-radius: 8px;
+  border-radius: 4px;
   background: none;
   font-weight: 600;
 }
@@ -98,8 +108,12 @@ a.primary {
   color: var(--ground);
 }
 
+.primary:hover {
+  filter: brightness(0.92);
+}
+
 .secondary:hover {
-  background: var(--panel);
+  background: var(--hover);
 }
 
 .choices {
@@ -146,7 +160,7 @@ a.primary {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--line);
   content: '';
 }
 
@@ -173,7 +187,7 @@ dialog {
   max-height: calc(100dvh - 24px);
   padding: 24px;
   border: 0;
-  border-radius: 8px;
+  border-radius: 4px;
   background: var(--panel);
   color: var(--ink);
 }
@@ -232,7 +246,7 @@ dialog form {
   justify-items: start;
   gap: 4px;
   padding: 16px;
-  border-radius: 8px;
+  border-radius: 4px;
   background: var(--ground);
 }
 
@@ -259,6 +273,7 @@ dialog > .form-actions {
 .desk {
   display: grid;
   grid-template-columns: 340px minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
   min-height: 100dvh;
 }
 
@@ -270,15 +285,87 @@ dialog > .form-actions {
   background: var(--panel);
 }
 
-.desk > aside header {
+.site-header {
+  grid-column: 1 / -1;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  gap: 0 16px;
+  padding: 8px 20px;
+  border-bottom: 1px solid var(--rule);
 }
 
-.desk > aside header h1 {
+.site-header > a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.author-logo {
+  font: 700 20px/1 var(--font-logo), system-ui, sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.author-logo span {
+  color: var(--accent);
+}
+
+.app-name {
+  padding-left: 16px;
+  background: linear-gradient(var(--rule), var(--rule)) 0 50% / 1px 22px no-repeat;
   font-size: 20px;
-  font-weight: 500;
+  font-weight: 600;
+}
+
+.header-tools {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+}
+
+.theme-toggle:hover {
+  background: var(--hover);
+}
+
+.theme-toggle svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.theme-toggle .sun,
+:root[data-theme='dark'] .theme-toggle .moon {
+  display: none;
+}
+
+:root[data-theme='dark'] .theme-toggle .sun {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .theme-toggle .moon {
+    display: none;
+  }
+
+  :root:not([data-theme]) .theme-toggle .sun {
+    display: block;
+  }
 }
 
 .desk-shop {
@@ -295,7 +382,7 @@ dialog > .form-actions {
   padding: 40px;
 }
 
-.desk-empty h2 {
+.desk-empty h1 {
   font-size: 28px;
   font-weight: 500;
   line-height: 1.2;
@@ -318,12 +405,12 @@ dialog > .form-actions {
   align-items: center;
   gap: 4px 12px;
   padding: 11px 12px;
-  border-radius: 8px;
+  border-radius: 4px;
   text-decoration: none;
 }
 
 .product-list a:hover {
-  background: #32203b;
+  background: var(--hover);
 }
 
 .product-list a[aria-current] {
@@ -366,7 +453,7 @@ dialog > .form-actions {
 }
 
 .sparkline circle {
-  fill: var(--accent);
+  fill: var(--line);
 }
 
 .product {
@@ -377,14 +464,14 @@ dialog > .form-actions {
   padding: 28px clamp(16px, 3vw, 44px);
 }
 
-.product h2 {
+.product h1 {
   font-size: 26px;
   font-weight: 500;
   line-height: 1.15;
   overflow-wrap: anywhere;
 }
 
-.product h3 {
+.product h2 {
   display: flex;
   align-items: center;
   min-height: 44px;
@@ -405,14 +492,13 @@ dialog > .form-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: end;
-  gap: 16px 48px;
+  gap: 12px 40px;
 }
 
 .figures-price {
-  font-size: clamp(48px, 7.4vw, 104px);
-  font-weight: 300;
-  letter-spacing: -0.03em;
-  line-height: 0.95;
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.1;
 }
 
 .figures dl {
@@ -442,7 +528,7 @@ dd {
   max-width: 640px;
   padding: 16px;
   border: 2px solid var(--warning);
-  border-radius: 8px;
+  border-radius: 4px;
 }
 
 .chart-range {
@@ -474,18 +560,18 @@ dd {
 
 .chart .line {
   fill: none;
-  stroke: var(--accent);
+  stroke: var(--line);
   stroke-linejoin: round;
   stroke-width: 2;
 }
 
 .chart .area {
-  fill: var(--accent);
+  fill: var(--line);
   opacity: 0.1;
 }
 
 .chart .end {
-  fill: var(--accent);
+  fill: var(--line);
 }
 
 .chart .end-ring {
@@ -512,7 +598,7 @@ dd {
 }
 
 .chart .pointer circle {
-  fill: var(--accent);
+  fill: var(--line);
   stroke: var(--ground);
   stroke-width: 2;
 }
@@ -521,7 +607,7 @@ dd {
   position: absolute;
   display: grid;
   padding: 6px 10px;
-  border-radius: 8px;
+  border-radius: 4px;
   background: var(--ink);
   color: var(--ground);
   font-size: 13px;
@@ -653,7 +739,7 @@ dd {
 @media (max-width: 760px) {
   .desk {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
+    grid-template-rows: auto auto 1fr;
   }
 
   .desk-empty {
@@ -711,11 +797,11 @@ dd {
   line-height: 1.2;
 }
 
-.shop button {
+.shop form button {
   min-height: 44px;
   padding: 8px 16px;
   border: 0;
-  border-radius: 8px;
+  border-radius: 4px;
   background: var(--accent);
   color: var(--ground);
   font: inherit;
@@ -724,6 +810,20 @@ dd {
 }
 
 @media (max-width: 480px) {
+  .site-header {
+    gap: 0 10px;
+    padding: 8px 16px;
+  }
+
+  .app-name {
+    padding-left: 10px;
+  }
+
+  .header-tools,
+  .languages {
+    gap: 0;
+  }
+
   .shop li {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 0 16px;
