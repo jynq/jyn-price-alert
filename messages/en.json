@@ -1,0 +1,21 @@
+{
+  "app": {
+    "name": "jyn price alert",
+    "description": "Product price and stock monitor with change history and alerts."
+  },
+  "language": {
+    "label": "Language",
+    "pl": "Polish",
+    "en": "English"
+  },
+  "desk": {
+    "products": "Tracked products",
+    "noProducts": "The list is empty.",
+    "emptyTitle": "You are not tracking any products yet",
+    "emptyText": "The price, chart and change log of the selected product will appear here."
+  },
+  "notFound": {
+    "title": "This page does not exist",
+    "back": "Back to the home page"
+  }
+}
