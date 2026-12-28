@@ -6,6 +6,8 @@ Tracks product prices and stock in online shops, keeps a 60-day history and send
 
 - Add a product by link, with a preview of the price before saving
 - Alerts for a price below an amount, a percentage drop or a return to stock, by e-mail, Discord or in the panel
+- Checks from every 15 minutes to once a day
+- Light and dark theme
 - Built-in test shop that changes prices on demand, so everything can be tried without a real shop
 - Polish and English interface
 

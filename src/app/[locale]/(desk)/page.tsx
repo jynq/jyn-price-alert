@@ -13,7 +13,7 @@ export default async function DeskPage({ params }: PageProps<'/[locale]'>) {
 
   return (
     <main className="desk-empty">
-      <h2>{translate('emptyTitle')}</h2>
+      <h1>{translate('emptyTitle')}</h1>
       <p>{translate('emptyText')}</p>
     </main>
   );

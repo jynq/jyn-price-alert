@@ -70,7 +70,7 @@ export function ProductAlert({ productId, rule, channels, isReadOnly, priceMinor
   return (
     <div className="alert-section">
       <div className="section-head">
-        <h3>{translate('title')}</h3>
+        <h2>{translate('title')}</h2>
         {!isReadOnly && (
           <button type="button" className="secondary" onClick={open}>
             {translate(rule ? 'edit' : 'add')}

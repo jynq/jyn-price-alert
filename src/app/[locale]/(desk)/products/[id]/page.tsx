@@ -44,7 +44,7 @@ export default async function ProductPage({ params }: PageProps<'/[locale]/produ
   return (
     <main className="product" key={product.id}>
       <div>
-        <h2>{product.name}</h2>
+        <h1>{product.name}</h1>
         <p className="product-shop">
           {product.shop}
           <ProductStatus status={product.status} />
@@ -120,7 +120,7 @@ export default async function ProductPage({ params }: PageProps<'/[locale]/produ
           {!isDemo() && <RemoveProduct productId={product.id} />}
         </section>
         <section>
-          <h3>{translate('history.title')}</h3>
+          <h2>{translate('history.title')}</h2>
           {changes.length === 0 ? (
             <p className="empty">{translate('history.empty')}</p>
           ) : (
