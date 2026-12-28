@@ -6,6 +6,7 @@ import { refresh } from 'next/cache';
 import { getDatabase } from '@/database/client';
 import { alertRules, products } from '@/database/schema';
 import { routing } from '@/i18n/routing';
+import { isDemo } from '@/lib/environment';
 import { isProductId } from '@/products/queries';
 import { availableChannels, isChannel } from './channels';
 import { isRuleMet, ruleTypes, type AlertRule, type RuleType } from './rules';
@@ -36,6 +37,7 @@ function createRule(
 
 export async function saveAlertRule(productId: string, settings: AlertSettings): Promise<boolean> {
   const { channel, locale } = settings;
+  if (isDemo()) return false;
   if (!isProductId(productId) || !hasLocale(routing.locales, locale)) return false;
   if (!isChannel(channel) || !availableChannels().includes(channel)) return false;
 
@@ -55,7 +57,7 @@ export async function saveAlertRule(productId: string, settings: AlertSettings):
 }
 
 export async function removeAlertRule(productId: string) {
-  if (!isProductId(productId)) return;
+  if (isDemo() || !isProductId(productId)) return;
   await getDatabase().delete(alertRules).where(eq(alertRules.productId, productId));
   refresh();
 }

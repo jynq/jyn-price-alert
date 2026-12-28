@@ -35,7 +35,8 @@
       "save": "Zacznij obserwować",
       "saving": "Zapisuję…",
       "cancel": "Anuluj"
-    }
+    },
+    "demo": "To demo z wymyślonymi produktami. Zmień cenę w sklepie testowym i zobacz alert w historii zmian. Dane wracają do początku raz dziennie."
   },
   "panel": {
     "price": {
@@ -99,7 +100,8 @@
       "alert": {
         "pending": "Alert czeka na wysłanie: {channel}",
         "sent": "Wysłano alert: {channel}",
-        "failed": "Nie udało się wysłać alertu: {channel}"
+        "failed": "Nie udało się wysłać alertu: {channel}",
+        "panel": "Alert: warunek spełniony"
       }
     },
     "failure": {
@@ -142,10 +144,10 @@
       "invalid": "Nie udało się zapisać alertu. Sprawdź wpisaną wartość.",
       "failed": "Nie udało się zapisać alertu. Spróbuj ponownie.",
       "needsPrice": "Alert cenowy można ustawić po pierwszym odczycie ceny.",
-      "noChannels": "Żeby dostawać alerty, dodaj w konfiguracji serwera adres e-mail albo webhook Discorda.",
       "channels": {
         "email": "E-mail",
-        "discord": "Discord"
+        "discord": "Discord",
+        "panel": "Tylko w panelu"
       }
     }
   },
@@ -175,6 +177,7 @@
       "coffee-machine": "Ekspres Morra Duo",
       "console": "Konsola Piko 2",
       "lamp": "Lampa Oslo"
-    }
+    },
+    "openPanel": "Zobacz wykres i alert w panelu"
   }
 }

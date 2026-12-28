@@ -12,6 +12,7 @@ type ProductChecksProps = {
   checkIntervalMinutes: number;
   lastCheckedAt: Date | null;
   nextCheckAt: Date;
+  isReadOnly: boolean;
 };
 
 export function ProductChecks({
@@ -21,8 +22,10 @@ export function ProductChecks({
   checkIntervalMinutes,
   lastCheckedAt,
   nextCheckAt,
+  isReadOnly,
 }: ProductChecksProps) {
   const translate = useTranslations('panel.checks');
+  const translateInterval = useTranslations('panel.intervals');
   const format = useFormatter();
   const [isPending, startTransition] = useTransition();
   const [outcome, setOutcome] = useState<'checked' | 'queued' | 'recent'>('checked');
@@ -59,18 +62,22 @@ export function ProductChecks({
         </div>
         <div>
           <dt>
-            <label htmlFor="check-interval">{translate('interval')}</label>
+            {isReadOnly ? translate('interval') : <label htmlFor="check-interval">{translate('interval')}</label>}
           </dt>
           <dd>
-            <IntervalSelect
-              key={checkIntervalMinutes}
-              id="check-interval"
-              defaultValue={checkIntervalMinutes}
-              onChange={(event) => {
-                const minutes = Number(event.target.value);
-                startTransition(() => changeCheckInterval(productId, minutes));
-              }}
-            />
+            {isReadOnly ? (
+              translateInterval(`${checkIntervalMinutes}`)
+            ) : (
+              <IntervalSelect
+                key={checkIntervalMinutes}
+                id="check-interval"
+                defaultValue={checkIntervalMinutes}
+                onChange={(event) => {
+                  const minutes = Number(event.target.value);
+                  startTransition(() => changeCheckInterval(productId, minutes));
+                }}
+              />
+            )}
           </dd>
         </div>
         <div>
