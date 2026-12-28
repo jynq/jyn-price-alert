@@ -1,6 +1,33 @@
 # jyn-price-alert
 
-Product price and stock monitor with change history and alerts. Work in progress.
+Tracks product prices and stock in online shops, keeps a 60-day history and sends an alert when a price drops or a product returns.
+
+![Price chart, alert settings and change log of a product](docs/panel.png)
+
+- Add a product by link, with a preview of the price before saving
+- Alerts for a price below an amount, a percentage drop or a return to stock, by e-mail, Discord or in the panel
+- Built-in test shop that changes prices on demand, so everything can be tried without a real shop
+- Polish and English interface
+
+Supported shops: Media Expert, Morele, x-kom and Ceneo.
+
+## How it works
+
+```mermaid
+flowchart LR
+  scheduler[Scheduler] -->|every 5 minutes| worker[Worker endpoint]
+  worker --> queue[(Queue in PostgreSQL)]
+  worker -->|one request per 5 s and shop| shops[Shop pages]
+  worker --> database[(Prices and history)]
+  worker --> channels[E-mail, Discord, panel]
+  database --> panel[Panel]
+```
+
+- **Reading prices.** Shops publish the price and stock as JSON-LD, so one reader handles all of them. It only contacts shops from `src/pricing/shops.ts`, checks every redirect against that list and marks prices that need a coupon.
+- **Checks.** Temporary failures are retried three times with growing delays. A blocked request is not retried or worked around. A price change above 50% needs a second reading.
+- **Alerts.** An alert is sent once, when its condition becomes true, and again only after the condition stops being true. Failed messages are retried up to five times.
+
+Stack: Next.js, TypeScript, PostgreSQL, Drizzle ORM, pg-boss, next-intl and Vitest.
 
 ## Development
 
@@ -14,7 +41,7 @@ npm run db:migrate
 npm run dev
 ```
 
-The app runs at http://localhost:3000 and the database check at http://localhost:3000/api/health.
+The app runs at http://localhost:3000 and the test shop at http://localhost:3000/en/shop.
 
 | Command | Purpose |
 | --- | --- |
@@ -26,36 +53,38 @@ The app runs at http://localhost:3000 and the database check at http://localhost
 
 Interface texts live in `messages/`, one file per language.
 
-## Reading prices
+## Configuration
 
-`src/pricing` fetches a product page and reads the price and stock from its JSON-LD. It only contacts the shops listed in `src/pricing/shops.ts`, checks every redirect against that list, and marks prices that need a coupon.
+| Variable | Purpose |
+| --- | --- |
+| `DATABASE_URL` | PostgreSQL connection string |
+| `APP_URL` | Address of the app; on Vercel it defaults to the production domain |
+| `WORKER_SECRET` | Protects `POST /api/worker` |
+| `SMTP_URL`, `ALERT_EMAIL_FROM`, `ALERT_EMAIL_TO` | E-mail alerts, for example `smtps://user:password@host:465` |
+| `DISCORD_WEBHOOK_URL` | Discord alerts |
+| `DEMO_MODE` | `true` turns the app into a public demo |
+| `CRON_SECRET` | Protects the daily reset of the demo |
 
-The built-in test shop at `/en/shop` changes prices and stock on demand. Set `APP_URL` to the address of the app so the reader accepts it.
+The panel has no login. Run it on a private network, or publish it with `DEMO_MODE=true`.
 
-## Worker
-
-`POST /api/worker` checks every product that is due, then stops. It runs for up to 4 minutes, so any scheduler can wake it:
+The worker checks every product that is due, then stops. Any scheduler can wake it:
 
 ```sh
 curl -X POST -H "Authorization: Bearer $WORKER_SECRET" http://localhost:3000/api/worker
 ```
 
-Jobs live in PostgreSQL through pg-boss. Temporary failures are retried three times with growing delays, requests to one shop are at least 5 seconds apart, and a price change above 50% needs a second reading.
+## Demo on Vercel
 
-## Alerts
+With `DEMO_MODE=true` the app reads only its own test shop, blocks changes to products and alerts, and resets its data once a day.
 
-Alerts are sent through the channels configured in `.env`:
+1. Create a database role. All tables live in the `price_alert` and `price_alert_queue` schemas, so the database can be shared with other projects:
 
-| Channel | Variables |
-| --- | --- |
-| E-mail | `SMTP_URL` (`smtps://user:password@host:465`), `ALERT_EMAIL_FROM`, `ALERT_EMAIL_TO` |
-| Discord | `DISCORD_WEBHOOK_URL` |
+   ```sql
+   create role price_alert login password '<password>';
+   grant create on database postgres to price_alert;
+   ```
 
-## Sharing a database
+2. Run `npm run db:migrate` with `DATABASE_URL` set to that role.
+3. Import the repository in Vercel and set `DATABASE_URL`, `DEMO_MODE=true` and `CRON_SECRET`.
 
-All tables live in the `price_alert` and `price_alert_queue` schemas, so the app can share a PostgreSQL database with other projects. Give it its own role:
-
-```sql
-create role price_alert login password '<password>';
-grant create on database postgres to price_alert;
-```
+For Supabase, take the transaction pooler address from the Connect dialog, use `price_alert.<project-ref>` as the user and add `?uselibpqcompat=true&sslmode=require`.

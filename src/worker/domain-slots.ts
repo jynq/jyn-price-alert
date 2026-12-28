@@ -2,6 +2,7 @@ import { setTimeout as sleep } from 'node:timers/promises';
 import { sql } from 'drizzle-orm';
 import { getDatabase } from '@/database/client';
 import { domainSlots } from '@/database/schema';
+import { appOrigin } from '@/lib/environment';
 
 const domainIntervalMilliseconds = 5_000;
 
@@ -29,8 +30,7 @@ export async function reserveDomainSlot(
 }
 
 function intervalFor(url: URL): number {
-  const isTestShop = process.env.APP_URL && url.origin === new URL(process.env.APP_URL).origin;
-  return isTestShop ? 0 : domainIntervalMilliseconds;
+  return url.origin === appOrigin() ? 0 : domainIntervalMilliseconds;
 }
 
 export async function waitForDomainSlot(url: URL, maximumWaitMilliseconds: number): Promise<boolean> {

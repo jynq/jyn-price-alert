@@ -5,6 +5,7 @@ import { refresh } from 'next/cache';
 import { deliverNotifications } from '@/alerts/deliver-notifications';
 import { getDatabase } from '@/database/client';
 import { products } from '@/database/schema';
+import { isDemo } from '@/lib/environment';
 import { readProduct } from '@/pricing/read-product';
 import type { ReadingFailure, ReadingResult } from '@/pricing/types';
 import { checkProduct } from '@/worker/check-product';
@@ -31,6 +32,7 @@ export async function previewProduct(address: string): Promise<PreviewResult> {
 }
 
 export async function addProduct(address: string, checkIntervalMinutes: number): Promise<string | null> {
+  if (isDemo()) return null;
   const url = normalizeAddress(address);
   if (!url || !isCheckInterval(checkIntervalMinutes)) return null;
   const [added] = await getDatabase()
@@ -48,7 +50,7 @@ export async function addProduct(address: string, checkIntervalMinutes: number):
 }
 
 export async function changeCheckInterval(productId: string, checkIntervalMinutes: number) {
-  if (!isProductId(productId) || !isCheckInterval(checkIntervalMinutes)) return;
+  if (isDemo() || !isProductId(productId) || !isCheckInterval(checkIntervalMinutes)) return;
   await getDatabase().transaction(async (transaction) => {
     const [product] = await transaction.select().from(products).where(eq(products.id, productId)).for('update');
     if (!product) return;
@@ -83,7 +85,7 @@ export async function checkNow(productId: string): Promise<'checked' | 'queued' 
 }
 
 export async function removeProduct(productId: string) {
-  if (!isProductId(productId)) return;
+  if (isDemo() || !isProductId(productId)) return;
   await getDatabase().delete(products).where(eq(products.id, productId));
   refresh();
 }

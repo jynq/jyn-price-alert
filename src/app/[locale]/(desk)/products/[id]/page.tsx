@@ -10,22 +10,28 @@ import { ProductChecks } from '@/components/desk/product-checks';
 import { ProductStatus } from '@/components/desk/product-status';
 import { RemoveProduct } from '@/components/desk/remove-product';
 import { dayMilliseconds, historyDays, listChanges, soldOutPeriods } from '@/products/history';
+import { isDemo } from '@/lib/environment';
+import { getProductLocalizer } from '@/products/localize';
 import { getProductDetails } from '@/products/queries';
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/products/[id]'>): Promise<Metadata> {
-  const product = await getProductDetails((await params).id);
-  return product ? { title: product.name } : {};
+  const { locale, id } = await params;
+  setRequestLocale(locale as Locale);
+  const [localize, product] = await Promise.all([getProductLocalizer(), getProductDetails(id)]);
+  return product ? { title: localize(product).name } : {};
 }
 
 export default async function ProductPage({ params }: PageProps<'/[locale]/products/[id]'>) {
   const { locale, id } = await params;
   setRequestLocale(locale as Locale);
-  const [translate, format, product] = await Promise.all([
+  const [translate, format, localize, details] = await Promise.all([
     getTranslations('panel'),
     getFormatter(),
+    getProductLocalizer(),
     getProductDetails(id),
   ]);
-  if (!product) notFound();
+  if (!details) notFound();
+  const product = localize(details);
 
   const { history, now, prices, summary, currency, rule, notifications } = product;
   const showMoney = (amountMinor: number, moneyCurrency: string) =>
@@ -98,6 +104,7 @@ export default async function ProductPage({ params }: PageProps<'/[locale]/produ
             productId={product.id}
             rule={rule}
             channels={availableChannels()}
+            isReadOnly={isDemo()}
             priceMinor={product.priceMinor}
             currency={currency}
           />
@@ -108,8 +115,9 @@ export default async function ProductPage({ params }: PageProps<'/[locale]/produ
             checkIntervalMinutes={product.checkIntervalMinutes}
             lastCheckedAt={product.lastCheckedAt}
             nextCheckAt={product.nextCheckAt}
+            isReadOnly={isDemo()}
           />
-          <RemoveProduct productId={product.id} />
+          {!isDemo() && <RemoveProduct productId={product.id} />}
         </section>
         <section>
           <h3>{translate('history.title')}</h3>
@@ -118,12 +126,16 @@ export default async function ProductPage({ params }: PageProps<'/[locale]/produ
           ) : (
             <ol className="history" tabIndex={0} aria-label={translate('history.title')}>
               {changes.map((change) => (
-                <li key={`${change.kind}-${change.at}`}>
+                <li key={`${change.kind}-${change.at}`} className={change.kind}>
                   <time dateTime={new Date(change.at).toISOString()}>
                     {format.dateTime(change.at, { day: 'numeric', month: 'short' })}
                   </time>
                   <span>
                     {change.kind === 'alert' &&
+                      change.channel === 'panel' &&
+                      translate('history.alert.panel')}
+                    {change.kind === 'alert' &&
+                      change.channel !== 'panel' &&
                       translate(`history.alert.${change.status}`, {
                         channel: translate(`alert.channels.${change.channel}`),
                       })}

@@ -67,6 +67,22 @@ select {
   opacity: 1;
 }
 
+a.primary {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.demo-note {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.history .alert span {
+  font-weight: 600;
+}
+
 .primary,
 .secondary {
   padding: 8px 16px;

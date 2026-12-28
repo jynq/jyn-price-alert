@@ -10,11 +10,12 @@ type ProductAlertProps = {
   productId: string;
   rule: (AlertRule & { channel: Channel; isArmed: boolean }) | null;
   channels: Channel[];
+  isReadOnly: boolean;
   priceMinor: number | null;
   currency: string | null;
 };
 
-export function ProductAlert({ productId, rule, channels, priceMinor, currency }: ProductAlertProps) {
+export function ProductAlert({ productId, rule, channels, isReadOnly, priceMinor, currency }: ProductAlertProps) {
   const translate = useTranslations('panel.alert');
   const format = useFormatter();
   const locale = useLocale();
@@ -70,7 +71,7 @@ export function ProductAlert({ productId, rule, channels, priceMinor, currency }
     <div className="alert-section">
       <div className="section-head">
         <h3>{translate('title')}</h3>
-        {(channels.length > 0 || rule) && (
+        {!isReadOnly && (
           <button type="button" className="secondary" onClick={open}>
             {translate(rule ? 'edit' : 'add')}
           </button>
@@ -99,7 +100,7 @@ export function ProductAlert({ productId, rule, channels, priceMinor, currency }
           {!rule.isArmed && <p className="alert-note">{translate('met')}</p>}
         </>
       ) : (
-        <p className="alert-note">{translate(channels.length > 0 ? 'none' : 'noChannels')}</p>
+        <p className="alert-note">{translate('none')}</p>
       )}
       <dialog ref={dialog} aria-labelledby="alert-title">
         <h1 id="alert-title">{translate('formTitle')}</h1>
