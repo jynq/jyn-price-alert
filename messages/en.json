@@ -12,10 +12,25 @@
     "products": "Tracked products",
     "noProducts": "The list is empty.",
     "emptyTitle": "You are not tracking any products yet",
-    "emptyText": "The price, chart and change log of the selected product will appear here."
+    "emptyText": "The price, chart and change log of the selected product will appear here.",
+    "openShop": "Open the test shop"
   },
   "notFound": {
     "title": "This page does not exist",
     "back": "Back to the home page"
+  },
+  "shop": {
+    "name": "Test shop",
+    "intro": "Made-up products for trying out alerts.",
+    "inStock": "In stock",
+    "outOfStock": "Out of stock",
+    "change": "Change price or stock",
+    "backToApp": "Back to tracked products",
+    "products": {
+      "headphones": "Aurio H7 headphones",
+      "coffee-machine": "Morra Duo coffee machine",
+      "console": "Piko 2 console",
+      "lamp": "Oslo lamp"
+    }
   }
 }
