@@ -1,4 +1,5 @@
 import { desc, eq } from 'drizzle-orm';
+import { triggerAlert } from '@/alerts/trigger-alert';
 import { getDatabase } from '@/database/client';
 import { checkRuns, priceHistory, products, type CheckStatus } from '@/database/schema';
 import { readProduct } from '@/pricing/read-product';
@@ -58,6 +59,17 @@ async function saveResult(
         if (assessment === 'record') {
           await transaction.insert(priceHistory).values({ productId, availability, recordedAt: now, ...priceColumns });
         }
+        await triggerAlert(transaction, {
+          productId,
+          state: {
+            priceMinor: price?.amountMinor ?? null,
+            currency: price?.currency ?? null,
+            priceType: price?.type ?? null,
+            availability,
+          },
+          previousPriceMinor: product.currency === price?.currency ? product.priceMinor : null,
+          now,
+        });
       }
     }
 

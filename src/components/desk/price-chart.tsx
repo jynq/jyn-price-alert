@@ -8,6 +8,7 @@ type PriceChartProps = {
   name: string;
   prices: PricePoint[];
   currency: string | null;
+  target: number | null;
   soldOut: { from: number; until: number }[];
   now: number;
 };
@@ -27,7 +28,7 @@ function scaleFor(amounts: number[]) {
   return { bottom, top, lines };
 }
 
-export function PriceChart({ name, prices, currency, soldOut, now }: PriceChartProps) {
+export function PriceChart({ name, prices, currency, target, soldOut, now }: PriceChartProps) {
   const translate = useTranslations('panel.chart');
   const format = useFormatter();
   const container = useRef<HTMLDivElement>(null);
@@ -60,7 +61,9 @@ export function PriceChart({ name, prices, currency, soldOut, now }: PriceChartP
   const { width, height } = size;
   const plotWidth = width - edges.left - edges.right;
   const baseline = height - edges.bottom;
-  const { bottom, top, lines } = scaleFor(visible.map((price) => price.priceMinor));
+  const { bottom, top, lines } = scaleFor(
+    visible.map((price) => price.priceMinor).concat(target ?? []),
+  );
   const horizontal = (time: number) => edges.left + ((time - start) / (now - start)) * plotWidth;
   const vertical = (amount: number) => baseline - ((amount - bottom) / (top - bottom)) * (baseline - edges.top);
   const end = horizontal(now);
@@ -138,6 +141,16 @@ export function PriceChart({ name, prices, currency, soldOut, now }: PriceChartP
             </g>
           ))}
           <path className="area" d={`${line}V${baseline}H${horizontal(first.at)}Z`} />
+          {target !== null && (
+            <>
+              <line className="target" x1={edges.left} x2={end} y1={vertical(target)} y2={vertical(target)} />
+              <text className="target-label" x={edges.left + 4} y={vertical(target) + 17}>
+                {translate('target', {
+                  price: format.number(target / 100, { style: 'currency', currency, useGrouping: 'always' }),
+                })}
+              </text>
+            </>
+          )}
           <path className="line" d={line} />
           <circle className="end-ring" cx={end} cy={vertical(last.priceMinor)} r="7" />
           <circle className="end" cx={end} cy={vertical(last.priceMinor)} r="5" />

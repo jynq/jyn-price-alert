@@ -1,4 +1,5 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
+import { deliverNotifications } from '@/alerts/deliver-notifications';
 import { runWorker } from '@/worker/run-worker';
 
 export const maxDuration = 300;
@@ -16,7 +17,8 @@ function isAuthorized(request: Request): boolean {
 export async function POST(request: Request) {
   if (!isAuthorized(request)) return Response.json({ error: 'unauthorized' }, { status: 401 });
   try {
-    return Response.json({ checks: await runWorker() });
+    const checks = await runWorker();
+    return Response.json({ checks, alerts: await deliverNotifications() });
   } catch (error) {
     console.error('Worker run failed', error);
     return Response.json({ error: 'worker_failed' }, { status: 500 });
