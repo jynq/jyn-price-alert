@@ -12,10 +12,25 @@
     "products": "Obserwowane produkty",
     "noProducts": "Lista jest pusta.",
     "emptyTitle": "Nie obserwujesz jeszcze żadnego produktu",
-    "emptyText": "Tu pojawi się cena, wykres i historia zmian wybranego produktu."
+    "emptyText": "Tu pojawi się cena, wykres i historia zmian wybranego produktu.",
+    "openShop": "Otwórz sklep testowy"
   },
   "notFound": {
     "title": "Nie ma takiej strony",
     "back": "Wróć na stronę główną"
+  },
+  "shop": {
+    "name": "Sklep testowy",
+    "intro": "Wymyślone produkty, na których można sprawdzić działanie alertów.",
+    "inStock": "Dostępny",
+    "outOfStock": "Brak w magazynie",
+    "change": "Zmień cenę lub dostępność",
+    "backToApp": "Wróć do obserwowanych produktów",
+    "products": {
+      "headphones": "Słuchawki Aurio H7",
+      "coffee-machine": "Ekspres Morra Duo",
+      "console": "Konsola Piko 2",
+      "lamp": "Lampa Oslo"
+    }
   }
 }

@@ -1,10 +1,10 @@
-import { getDatabase } from '@/lib/database';
+import { getDatabase } from '@/database/client';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET() {
   try {
-    await getDatabase().query('select 1');
+    await getDatabase().execute('select 1');
     return Response.json({ database: 'up' });
   } catch (error) {
     console.error('Health check failed', error);
