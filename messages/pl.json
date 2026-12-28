@@ -1,0 +1,21 @@
+{
+  "app": {
+    "name": "jyn price alert",
+    "description": "Monitor cen i dostępności produktów z historią zmian i alertami."
+  },
+  "language": {
+    "label": "Język",
+    "pl": "Polski",
+    "en": "Angielski"
+  },
+  "desk": {
+    "products": "Obserwowane produkty",
+    "noProducts": "Lista jest pusta.",
+    "emptyTitle": "Nie obserwujesz jeszcze żadnego produktu",
+    "emptyText": "Tu pojawi się cena, wykres i historia zmian wybranego produktu."
+  },
+  "notFound": {
+    "title": "Nie ma takiej strony",
+    "back": "Wróć na stronę główną"
+  }
+}
