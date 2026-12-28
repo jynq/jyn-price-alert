@@ -11,9 +11,104 @@
   "desk": {
     "products": "Obserwowane produkty",
     "noProducts": "Lista jest pusta.",
+    "noMatches": "Nic tu nie pasuje do filtra.",
     "emptyTitle": "Nie obserwujesz jeszcze żadnego produktu",
-    "emptyText": "Tu pojawi się cena, wykres i historia zmian wybranego produktu.",
-    "openShop": "Otwórz sklep testowy"
+    "emptyText": "Wklej link do produktu, a pojawi się tu jego cena, wykres i historia zmian.",
+    "openShop": "Otwórz sklep testowy",
+    "search": "Szukaj produktu",
+    "filters": {
+      "all": "Wszystkie",
+      "cheaper": "Staniały",
+      "soldOut": "Brak w sklepie",
+      "failed": "Do sprawdzenia"
+    },
+    "add": {
+      "open": "Dodaj produkt",
+      "title": "Nowy produkt",
+      "link": "Link do produktu",
+      "hint": "Działa z Media Expert, Morele, x-kom, Ceneo i sklepem testowym.",
+      "interval": "Jak często sprawdzać",
+      "preview": "Sprawdź link",
+      "reading": "Czytam stronę sklepu…",
+      "found": "Tak widzimy ten produkt",
+      "noPrice": "Sklep nie podaje teraz ceny",
+      "save": "Zacznij obserwować",
+      "saving": "Zapisuję…",
+      "cancel": "Anuluj"
+    }
+  },
+  "panel": {
+    "price": {
+      "exact": "{price}",
+      "from": "od {price}",
+      "coupon": "{price} z kodem",
+      "none": "–"
+    },
+    "status": {
+      "in_stock": "Dostępny",
+      "out_of_stock": "Brak w magazynie",
+      "unknown": "Dostępność nieznana",
+      "pending": "Czeka na pierwsze sprawdzenie",
+      "failed": "Błąd odczytu"
+    },
+    "figures": {
+      "lowest": "Najniższa z 30 dni",
+      "average": "Średnia z 60 dni",
+      "change": "Zmiana w 30 dni"
+    },
+    "chart": {
+      "range": "Zakres wykresu",
+      "days": "{count} dni",
+      "label": "Wykres ceny: {name}. Strzałki w lewo i prawo pokazują kolejne dni.",
+      "empty": "Wykres pojawi się po pierwszym odczycie ceny.",
+      "soldOut": "brak"
+    },
+    "checks": {
+      "title": "Sprawdzanie",
+      "shop": "Strona produktu",
+      "interval": "Jak często",
+      "last": "Ostatnio",
+      "next": "Następne",
+      "never": "jeszcze nie",
+      "now": "Sprawdź teraz",
+      "checking": "Sprawdzam…",
+      "queued": "Sklep jest teraz zajęty. Produkt sprawdzi się przy najbliższej okazji.",
+      "recent": "Ten produkt był sprawdzany przed chwilą. Spróbuj za minutę."
+    },
+    "intervals": {
+      "60": "co 1 h",
+      "360": "co 6 h",
+      "1440": "raz dziennie"
+    },
+    "remove": {
+      "open": "Usuń produkt",
+      "title": "Usunąć ten produkt?",
+      "text": "Razem z nim zniknie cała zapisana historia cen. Tego nie da się cofnąć.",
+      "confirm": "Usuń",
+      "cancel": "Zostaw"
+    },
+    "history": {
+      "title": "Historia zmian",
+      "empty": "Nie ma jeszcze żadnych zmian.",
+      "started": "Pierwszy odczyt: {price}",
+      "dropped": "Cena spadła: {before} → {after}",
+      "rose": "Cena wzrosła: {before} → {after}",
+      "sold_out": "Dostępny → Brak w magazynie",
+      "restocked": "Brak w magazynie → Dostępny"
+    },
+    "failure": {
+      "title": "Nie udało się odczytać ceny",
+      "lastPrice": "Ostatnia znana cena to {price}.",
+      "unsupported_shop": "Ten sklep nie jest obsługiwany. Sprawdź, czy link zaczyna się od https i prowadzi do strony produktu.",
+      "blocked": "Sklep nie wpuścił aplikacji na tę stronę.",
+      "rate_limited": "Sklep prosi o rzadsze zapytania. Spróbuj później.",
+      "not_found": "Sklep nie ma już takiej strony.",
+      "shop_error": "Sklep ma chwilową awarię. Spróbuj później.",
+      "timeout": "Sklep nie odpowiedział na czas. Spróbuj ponownie.",
+      "network_error": "Nie udało się połączyć ze sklepem. Spróbuj ponownie.",
+      "structure_changed": "Na tej stronie nie ma danych produktu, które umiemy odczytać.",
+      "busy": "Ten sklep jest teraz zajęty innymi sprawdzeniami. Spróbuj za chwilę."
+    }
   },
   "notFound": {
     "title": "Nie ma takiej strony",
