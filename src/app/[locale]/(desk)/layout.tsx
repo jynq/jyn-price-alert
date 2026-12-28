@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { prepareDemo } from '@/demo/reset-demo';
 import { AddProduct } from '@/components/desk/add-product';
 import { ProductList } from '@/components/desk/product-list';
-import { LanguageSwitcher } from '@/components/language-switcher';
+import { SiteHeader } from '@/components/site-header';
 import { Link } from '@/i18n/navigation';
 import { isDemo } from '@/lib/environment';
 import { getProductLocalizer } from '@/products/localize';
@@ -36,11 +36,8 @@ export default async function DeskLayout({ children, params }: LayoutProps<'/[lo
 
   return (
     <div className="desk">
+      <SiteHeader />
       <aside>
-        <header>
-          <h1>{translate('app.name')}</h1>
-          <LanguageSwitcher />
-        </header>
         {isDemo() ? demoNote : <AddProduct />}
         <ProductList products={products.map(localize)} now={now} />
         {!isDemo() && shopLink}

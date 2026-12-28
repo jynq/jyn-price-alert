@@ -1,12 +1,17 @@
 {
   "app": {
-    "name": "jyn price alert",
+    "name": "Price Alert",
+    "author": "JYN, website of the author",
+    "authorLogo": "JYN",
     "description": "Product price and stock monitor with change history and alerts."
   },
   "language": {
     "label": "Language",
     "pl": "Polish",
     "en": "English"
+  },
+  "theme": {
+    "toggle": "Switch between light and dark theme"
   },
   "desk": {
     "products": "Tracked products",
@@ -78,9 +83,8 @@
       "recent": "This product was checked a moment ago. Try again in a minute."
     },
     "intervals": {
-      "60": "every 1 h",
-      "360": "every 6 h",
-      "1440": "once a day"
+      "minutes": "every {count} min",
+      "hours": "every {count} h"
     },
     "remove": {
       "open": "Remove product",

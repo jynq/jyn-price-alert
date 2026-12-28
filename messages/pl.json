@@ -1,12 +1,17 @@
 {
   "app": {
-    "name": "jyn price alert",
+    "name": "Price Alert",
+    "author": "JYN, strona autora",
+    "authorLogo": "JYN",
     "description": "Monitor cen i dostępności produktów z historią zmian i alertami."
   },
   "language": {
     "label": "Język",
     "pl": "Polski",
     "en": "Angielski"
+  },
+  "theme": {
+    "toggle": "Przełącz jasny lub ciemny motyw"
   },
   "desk": {
     "products": "Obserwowane produkty",
@@ -78,9 +83,8 @@
       "recent": "Ten produkt był sprawdzany przed chwilą. Spróbuj za minutę."
     },
     "intervals": {
-      "60": "co 1 h",
-      "360": "co 6 h",
-      "1440": "raz dziennie"
+      "minutes": "co {count} min",
+      "hours": "co {count} h"
     },
     "remove": {
       "open": "Usuń produkt",

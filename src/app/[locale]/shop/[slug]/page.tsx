@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import type { Locale } from 'next-intl';
 import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
-import { LanguageSwitcher } from '@/components/language-switcher';
+import { HeaderTools } from '@/components/header-tools';
 import { Link } from '@/i18n/navigation';
 import { changeShopProduct } from '@/shop/actions';
 import { findWatchedProduct } from '@/shop/check-watched-product';
@@ -39,7 +39,7 @@ export default async function ShopProductPage({ params }: PageProps<'/[locale]/s
       />
       <header>
         <Link href="/shop">{translate('name')}</Link>
-        <LanguageSwitcher />
+        <HeaderTools />
       </header>
       <h1>{name}</h1>
       <div aria-live="polite">
