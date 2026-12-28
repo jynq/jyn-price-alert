@@ -5,6 +5,7 @@
   --ink: #fff;
   --muted: #b9a8cb;
   --accent: #ff8fa3;
+  --rule: #46334f;
 }
 
 * {
@@ -118,5 +119,76 @@ a {
 
   .desk main {
     padding: 32px 20px;
+  }
+}
+
+.shop {
+  display: grid;
+  gap: 24px;
+  width: min(720px, 100%);
+  margin: 0 auto;
+  padding: 24px 20px;
+}
+
+.shop header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.shop h1 {
+  font-size: 28px;
+  font-weight: 500;
+}
+
+.shop ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shop li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 112px;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.shop li a {
+  padding: 12px 0;
+}
+
+.shop li strong {
+  text-align: right;
+}
+
+.shop-price {
+  font-size: 40px;
+  line-height: 1.2;
+}
+
+.shop button {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--ground);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 480px) {
+  .shop li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 16px;
+    padding: 8px 0;
+  }
+
+  .shop li a {
+    grid-column: 1 / -1;
+    padding: 8px 0;
   }
 }
