@@ -1,5 +1,6 @@
 import type { Locale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { Link } from '@/i18n/navigation';
 import { LanguageSwitcher } from '@/components/language-switcher';
 
 export default async function DeskPage({ params }: PageProps<'/[locale]'>) {
@@ -18,6 +19,7 @@ export default async function DeskPage({ params }: PageProps<'/[locale]'>) {
           <h2>{translate('desk.products')}</h2>
           <p>{translate('desk.noProducts')}</p>
         </section>
+        <Link href="/shop">{translate('desk.openShop')}</Link>
       </aside>
       <main>
         <h2>{translate('desk.emptyTitle')}</h2>

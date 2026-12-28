@@ -10,6 +10,7 @@ Requires Node.js 22+ and Docker.
 cp .env.example .env
 docker compose up -d
 npm install
+npm run db:migrate
 npm run dev
 ```
 
@@ -17,9 +18,16 @@ The app runs at http://localhost:3000 and the database check at http://localhost
 
 | Command | Purpose |
 | --- | --- |
+| `npm run db:generate` | New migration after a change in `src/database/schema.ts` |
 | `npm run lint` | ESLint, including a ban on untranslated text in components |
 | `npm run typecheck` | TypeScript |
 | `npm test` | Vitest |
 | `npm run build` | Production build |
 
 Interface texts live in `messages/`, one file per language.
+
+## Reading prices
+
+`src/pricing` fetches a product page and reads the price and stock from its JSON-LD. It only contacts the shops listed in `src/pricing/shops.ts`, checks every redirect against that list, and marks prices that need a coupon.
+
+The built-in test shop at `/en/shop` changes prices and stock on demand. Set `APP_URL` to the address of the app so the reader accepts it.
