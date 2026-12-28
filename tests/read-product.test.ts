@@ -137,6 +137,12 @@ describe('fetching', () => {
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
+  it('stops at a captcha', async () => {
+    respond(null, { status: 302, headers: { location: '/Captcha/Add' } });
+    expect(await readProduct(mediaExpert)).toEqual({ status: 'blocked' });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
   it('stops after three redirects', async () => {
     for (let count = 0; count < 4; count += 1) respond(null, { status: 302, headers: { location: '/loop' } });
     expect(await readProduct(mediaExpert)).toEqual({ status: 'shop_error' });
