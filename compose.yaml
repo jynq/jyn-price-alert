@@ -1,13 +1,35 @@
 services:
   database:
     image: postgres:17-alpine
+    restart: unless-stopped
     environment:
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: price_alert
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     volumes:
       - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "price_alert"]
+      interval: 5s
+      retries: 10
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      database:
+        condition: service_healthy
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: postgres://postgres:postgres@database:5432/price_alert
+      APP_URL: http://localhost:3000
+      DEMO_MODE: "false"
+      WORKER_ENABLED: "true"
+    ports:
+      - "127.0.0.1:3000:3000"
 
 volumes:
   database:

@@ -15,7 +15,7 @@ Supported shops: Media Expert, Morele, x-kom and Ceneo.
 
 ```mermaid
 flowchart LR
-  scheduler[Scheduler] -->|every 5 minutes| worker[Worker endpoint]
+  schedule[Every minute] --> worker[Worker]
   worker --> queue[(Queue in PostgreSQL)]
   worker -->|one request per 5 s and shop| shops[Shop pages]
   worker --> database[(Prices and history)]
@@ -35,7 +35,7 @@ Requires Node.js 22+ and Docker.
 
 ```sh
 cp .env.example .env
-docker compose up -d
+docker compose up -d database
 npm install
 npm run db:migrate
 npm run dev
@@ -59,6 +59,7 @@ Interface texts live in `messages/`, one file per language.
 | --- | --- |
 | `DATABASE_URL` | PostgreSQL connection string |
 | `APP_URL` | Address of the app; on Vercel it defaults to the production domain |
+| `WORKER_ENABLED` | `true` checks the products that are due every minute, as long as the app runs |
 | `WORKER_SECRET` | Protects `POST /api/worker` |
 | `SMTP_URL`, `ALERT_EMAIL_FROM`, `ALERT_EMAIL_TO` | E-mail alerts, for example `smtps://user:password@host:465` |
 | `DISCORD_WEBHOOK_URL` | Discord alerts |
@@ -67,11 +68,21 @@ Interface texts live in `messages/`, one file per language.
 
 The panel has no login. Run it on a private network, or publish it with `DEMO_MODE=true`.
 
-The worker checks every product that is due, then stops. Any scheduler can wake it:
+Without `WORKER_ENABLED`, any scheduler can start the checks:
 
 ```sh
 curl -X POST -H "Authorization: Bearer $WORKER_SECRET" http://localhost:3000/api/worker
 ```
+
+## Run at home
+
+Real shops are meant to be read from a home computer. This starts the database, the panel and the worker:
+
+```sh
+docker compose up -d --build
+```
+
+The panel is at http://localhost:3000 and is reachable only from that computer. The containers come back after a restart, if Docker starts at login. To send alerts by e-mail or Discord, put their variables in `.env` and run the command again. `docker compose logs -f app` shows the checks.
 
 ## Demo on Vercel
 
