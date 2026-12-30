@@ -295,6 +295,14 @@ dialog > .form-actions {
   border-bottom: 1px solid var(--rule);
 }
 
+.site-footer {
+  grid-column: 1 / -1;
+  padding: 12px 20px;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 13px;
+}
+
 .site-header > a {
   display: flex;
   align-items: center;
@@ -834,4 +842,10 @@ dd {
     grid-column: 1 / -1;
     padding: 8px 0;
   }
+}
+
+:root[data-theme-switching]::view-transition-old(root),
+:root[data-theme-switching]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }

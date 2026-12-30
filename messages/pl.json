@@ -3,6 +3,7 @@
     "name": "Price Alert",
     "author": "JYN, strona autora",
     "authorLogo": "JYN",
+    "rights": "© {year} Łukasz Filip Jyn. Wszelkie prawa zastrzeżone. v{version}",
     "description": "Monitor cen i dostępności produktów z historią zmian i alertami."
   },
   "language": {

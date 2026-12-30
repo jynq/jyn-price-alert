@@ -17,7 +17,7 @@ Stos: Next.js, TypeScript, PostgreSQL, Drizzle, pg-boss.
 
 ## Instalacja
 
-Wymaga Node.js 22 or newer and Docker.
+Wymaga Node.js 22 lub nowszego i Dockera.
 
 ```bash
 git clone https://github.com/jynq/jyn-price-alert.git

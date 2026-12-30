@@ -3,6 +3,7 @@
     "name": "Price Alert",
     "author": "JYN, website of the author",
     "authorLogo": "JYN",
+    "rights": "© {year} Łukasz Filip Jyn. All rights reserved. v{version}",
     "description": "Product price and stock monitor with change history and alerts."
   },
   "language": {

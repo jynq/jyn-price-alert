@@ -2,7 +2,7 @@ import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { HeaderTools } from './header-tools';
 
-const authorAddress = 'https://jyn.com.pl';
+const authorAddress = 'https://jyn.com.pl/';
 
 export function SiteHeader() {
   const translate = useTranslations('app');
