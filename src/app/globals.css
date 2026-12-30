@@ -694,7 +694,7 @@ dd {
 
 .history li {
   display: grid;
-  grid-template-columns: 72px 1fr;
+  grid-template-columns: 120px 1fr;
   gap: 12px;
   padding: 9px 0;
   border-bottom: 1px solid color-mix(in srgb, var(--rule) 45%, transparent);
