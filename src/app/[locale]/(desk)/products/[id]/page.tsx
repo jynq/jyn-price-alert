@@ -128,7 +128,7 @@ export default async function ProductPage({ params }: PageProps<'/[locale]/produ
               {changes.map((change) => (
                 <li key={`${change.kind}-${change.at}`} className={change.kind}>
                   <time dateTime={new Date(change.at).toISOString()}>
-                    {format.dateTime(change.at, { day: 'numeric', month: 'short' })}
+                    {format.dateTime(change.at, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}
                   </time>
                   <span>
                     {change.kind === 'alert' &&
