@@ -6,6 +6,7 @@ import { ProductList } from '@/components/desk/product-list';
 import { SiteHeader } from '@/components/site-header';
 import { Link } from '@/i18n/navigation';
 import { isDemo } from '@/lib/environment';
+import { version } from '../../../../package.json';
 import { getProductLocalizer } from '@/products/localize';
 import { listDeskProducts } from '@/products/queries';
 
@@ -43,6 +44,9 @@ export default async function DeskLayout({ children, params }: LayoutProps<'/[lo
         {!isDemo() && shopLink}
       </aside>
       {children}
+      <footer className="site-footer">
+        {translate('app.rights', { year: String(new Date().getFullYear()), version })}
+      </footer>
     </div>
   );
 }
