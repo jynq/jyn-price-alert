@@ -1,5 +1,5 @@
 :root {
-  color-scheme: light dark;
+  color-scheme: only light dark;
   --ground: light-dark(#fff, #10191e);
   --panel: light-dark(#e3ecf0, #1c2a32);
   --hover: light-dark(#d2e0e7, #273943);
@@ -12,11 +12,11 @@
 }
 
 :root[data-theme='light'] {
-  color-scheme: light;
+  color-scheme: only light;
 }
 
 :root[data-theme='dark'] {
-  color-scheme: dark;
+  color-scheme: only dark;
 }
 
 * {
