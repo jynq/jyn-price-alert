@@ -34,6 +34,9 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
 
   return (
     <html lang={locale} className={`${textFont.variable} ${logoFont.variable}`} data-theme={theme}>
+      <head>
+        <meta name="darkreader-lock" />
+      </head>
       <body>
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>
